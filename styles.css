@@ -1,0 +1,466 @@
+
+:root {
+  --paper: #f8f2ec;
+  --paper-deep: #f0e7dd;
+  --ink: #554b49;
+  --muted: #958780;
+  --rose: #d99eae;
+  --sage: #aab99e;
+  --line: #e6dbd1;
+
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: "DM Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+
+  background:
+    radial-gradient(
+      ellipse at 50% 24%,
+      rgba(255, 255, 255, .82),
+      transparent 58%
+    ),
+    linear-gradient(
+      145deg,
+      #fbf7f1,
+      var(--paper) 58%,
+      #f2e9e1
+    );
+
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  opacity: .12;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+/* SOUND BUTTON */
+
+.sound-toggle {
+  position: fixed;
+  top: 22px;
+  right: 24px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border: 1px solid rgba(120, 103, 94, .18);
+  background: rgba(255, 252, 247, .68);
+  color: var(--muted);
+
+  border-radius: 999px;
+  padding: 9px 13px;
+
+  font: 11px var(--mono);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.sound-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b7aca4;
+  transition: background .25s, box-shadow .25s;
+}
+
+.sound-toggle[aria-pressed="true"] .sound-dot {
+  background: #91a98a;
+  box-shadow: 0 0 0 4px rgba(145, 169, 138, .16);
+}
+
+/* PAGE LAYOUT */
+
+.experience {
+  width: min(100%, 900px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 74px 24px 50px;
+  position: relative;
+}
+
+.opening {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  animation: fadeUp 1.1s both;
+}
+
+.eyebrow,
+.letter-topline,
+.letter-footer {
+  font: 10px var(--mono);
+  letter-spacing: .19em;
+  color: #a3948c;
+}
+
+.eyebrow {
+  margin: 24px 0 12px;
+}
+
+/* TITLE */
+
+h1 {
+  font: 400 clamp(48px, 8vw, 76px)/1.05 var(--serif);
+  letter-spacing: -.045em;
+  margin: 0;
+  color: #5b4d4b;
+}
+
+h1 span {
+  color: var(--rose);
+}
+
+.intro {
+  color: #8f817a;
+  font: 15px/1.8 var(--sans);
+  margin: 16px 0 0;
+}
+
+/* BOUQUET */
+
+.bouquet-wrap {
+  width: min(100%, 480px);
+  margin: 8px auto 0;
+  padding: 0;
+}
+
+.bouquet {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  filter:
+    drop-shadow(0 17px 17px rgba(100, 76, 68, .08));
+}
+
+/*
+  Important fix:
+  The flower's position is now kept on its outer SVG group.
+  Only the inner flower-motion group is animated.
+  This prevents the animation from overriding SVG positioning.
+*/
+
+.flower-motion {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: flowerSway 4.8s ease-in-out infinite;
+}
+
+.flower-b {
+  animation-delay: -1.1s;
+}
+
+.flower-c {
+  animation-delay: -2s;
+}
+
+.flower-d {
+  animation-delay: -2.6s;
+}
+
+.flower-e {
+  animation-delay: -1.6s;
+}
+
+.leaves {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: leafSway 6s ease-in-out infinite;
+}
+
+.hint {
+  font: italic 16px var(--serif);
+  color: #9d8b83;
+  margin: 0 0 21px;
+}
+
+/* OPEN LETTER BUTTON */
+
+.open-button {
+  border: 1px solid #cdb8ad;
+  border-radius: 999px;
+  background: rgba(255, 252, 247, .62);
+
+  color: #665653;
+  padding: 14px 22px 14px 25px;
+  min-width: 190px;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+
+  cursor: pointer;
+  transition: .25s ease;
+  font-size: 13px;
+}
+
+.open-button:hover {
+  background: #fffaf5;
+  border-color: #b99596;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(100, 76, 68, .08);
+}
+
+.open-button span:last-child {
+  color: #b78c94;
+  font-size: 17px;
+}
+
+.small-note {
+  color: #b0a29b;
+  font: 10px var(--mono);
+  letter-spacing: .06em;
+  margin: 13px 0 0;
+}
+
+/* LETTER */
+
+.letter-scene {
+  display: none;
+  width: min(100%, 650px);
+  margin: 15px auto 0;
+  animation: fadeUp .9s both;
+}
+
+.letter-scene.visible {
+  display: block;
+}
+
+.back-button {
+  border: 0;
+  background: none;
+  color: #9b8a82;
+  font: 11px var(--mono);
+  cursor: pointer;
+  padding: 10px 0 18px;
+}
+
+.back-button:hover {
+  color: #665653;
+}
+
+.letter-card {
+  background: rgba(255, 252, 247, .82);
+  border: 1px solid rgba(210, 194, 180, .75);
+
+  box-shadow: 0 24px 70px rgba(91, 72, 62, .09);
+
+  padding: clamp(28px, 6vw, 58px);
+  position: relative;
+  overflow: hidden;
+}
+
+.letter-card::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(219, 204, 191, .45);
+  pointer-events: none;
+}
+
+.letter-topline {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+
+.letter-rule {
+  height: 1px;
+  background: var(--line);
+  margin: 19px 0 32px;
+}
+
+.letter-card h2 {
+  font: 400 clamp(31px, 5vw, 43px)/1.2 var(--serif);
+  margin: 0 0 25px;
+  color: #5b4d4b;
+}
+
+.letter-copy {
+  min-height: 215px;
+  white-space: pre-line;
+  color: #6d605b;
+  font: 15px/2.05 var(--mono);
+}
+
+.letter-copy .cursor {
+  display: inline-block;
+  width: 7px;
+  height: 17px;
+  background: #c99aa2;
+  vertical-align: -3px;
+  margin-left: 3px;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+.signature {
+  font: italic 26px var(--serif);
+  color: #a97983;
+  margin: 25px 0 42px;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.signature.visible {
+  opacity: 1;
+}
+
+.letter-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  font-size: 9px;
+}
+
+.letter-footer span:last-child {
+  color: #c99aa2;
+  font-size: 15px;
+}
+
+.closing-caption {
+  text-align: center;
+  color: #a29189;
+  font: italic 15px var(--serif);
+  margin: 25px 0 0;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+.closing-caption.visible {
+  opacity: 1;
+}
+
+/* ANIMATIONS */
+
+@keyframes flowerSway {
+  0%, 100% {
+    transform: rotate(-2deg);
+  }
+
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes leafSway {
+  0%, 100% {
+    transform: rotate(-1deg);
+  }
+
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .experience {
+    padding: 82px 19px 38px;
+  }
+
+  .sound-toggle {
+    top: 14px;
+    right: 14px;
+  }
+
+  .eyebrow {
+    margin-top: 12px;
+    font-size: 9px;
+  }
+
+  h1 {
+    font-size: clamp(52px, 13vw, 68px);
+  }
+
+  .intro {
+    font-size: 14px;
+  }
+
+  .bouquet-wrap {
+    width: min(100%, 430px);
+    margin-top: 14px;
+    margin-bottom: 0;
+  }
+
+  .hint {
+    margin-top: 0;
+  }
+
+  .letter-scene {
+    margin-top: 5px;
+  }
+
+  .letter-copy {
+    font-size: 12px;
+    line-height: 2;
+    min-height: 240px;
+  }
+
+  .letter-topline {
+    font-size: 8px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
